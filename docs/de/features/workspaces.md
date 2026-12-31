@@ -1,4 +1,4 @@
-<!-- translated-from: features/workspaces.md sha1:463d06d53505ed3dbe5d150caded20ccba005ddd -->
+<!-- translated-from: features/workspaces.md sha1:8a05a2c2fad46fa642438824fffa577bb658ba87 -->
 
 # Arbeitsbereiche
 
@@ -87,7 +87,8 @@ Einen Bereich, den du nur ab und zu brauchst, musst du nicht schließen und wied
 Ein ausgeblendeter oder minimierter Bereich öffnet sich von selbst, wenn etwas nach ihm fragt: ein
 Kalender oder eine Aufgabenliste aus der Seitenleiste, **Zu Kontakten hinzufügen** oder **Volle
 Breite**. Den letzten offenen Bereich kannst du nicht ausblenden oder minimieren, und du kannst nicht
-alle Bereiche auf „bei Bedarf“ stellen.
+alle Bereiche auf „bei Bedarf“ stellen. **Steht bald an** zählt dabei nicht als verbliebener Bereich,
+weil es sich einklappt, wenn nichts ansteht.
 
 „Bei Bedarf zeigen“ gehört zum Arbeitsbereich und wird mit ihm gespeichert. Welche Bereiche gerade
 minimiert oder ausgeblendet sind, gehört wie die Trennerpositionen zum Gerät: Ein Laptop kann den
