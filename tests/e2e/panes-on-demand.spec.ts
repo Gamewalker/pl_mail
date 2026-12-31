@@ -142,6 +142,26 @@ test.describe("panes minimised, hidden and on demand", () => {
         clearInsights();
     });
 
+    test("the list cannot be hidden or put on demand beside Happening soon alone", async ({ page }) => {
+        clearInsights();
+        consoleCommand(
+            `dbal:run-sql "INSERT INTO mail_insight (kind, title, payload, happens_at, extractor, dedupe_key, created_at, updated_at, account_id)`
+            + ` VALUES ('parcel', 'E2E last pane parcel', '{}', (now() AT TIME ZONE 'UTC') + interval '1 day', 'e2e', 'e2e-last-${Date.now()}', now() AT TIME ZONE 'UTC', now() AT TIME ZONE 'UTC', ${ACCOUNT_OF_THIS_WORKER})"`,
+        );
+
+        await useWorkspace(page, col("insights", "list"));
+        await expect(pane(page, "insights").locator("[data-insight-card]")).toHaveText(/E2E last pane parcel/);
+
+        for (const item of ["[data-menu-demand]", "[data-menu-hide]"]) {
+            await openMenu(page, "list");
+            await page.locator(`.layout-menu ${item}`).click();
+            await expect(toggle(page, "list")).toHaveCount(0);
+            await expect(pane(page, "list")).toBeVisible();
+        }
+
+        clearInsights();
+    });
+
     /**
      * The "Show on demand" box on a pane's card in edit mode (#791). Its click
      * reached the card's own click handler, which redrew the card from the

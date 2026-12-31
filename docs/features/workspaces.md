@@ -75,7 +75,8 @@ A pane you want only now and then does not have to be closed and put back.
 
 A pane that is hidden or minimised opens by itself when something asks for it: a calendar or task
 list chosen in the sidebar, **Add to contacts**, or **Full width**. plMail does not let you hide or
-minimise the last pane left open, or put every pane on demand.
+minimise the last pane left open, or put every pane on demand. **Happening soon** does not count as
+the one that is left, because it folds away when nothing is coming up.
 
 Show on demand belongs to the workspace and is saved with it. Which panes are minimised or hidden
 right now belongs to the device, like the divider positions: a laptop can keep the calendar hidden

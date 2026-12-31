@@ -1900,11 +1900,13 @@ export default class extends Controller {
     /**
      * Whether a pane other than `key` would still be open on screen — or,
      * with `demand`, still not on demand: the one a workspace opens with.
+     * Happening soon never counts: it folds away once its last entry passes,
+     * and would leave a blank screen.
      */
     #othersShown(key, { demand = false } = {}) {
         return this.#kinds().some((other) => other !== key
-            && (demand ? true !== this.#paneNode(other)?.demand : "open" === this.#state(other))
-            && false === this.#isEmpty(other));
+            && "insights" !== kindOf(other)
+            && (demand ? true !== this.#paneNode(other)?.demand : "open" === this.#state(other)));
     }
 
     /**
